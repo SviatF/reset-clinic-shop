@@ -24,7 +24,10 @@ export const ONE_UAH_TEST_PRODUCT: ProductRecord = {
   updated_at:"2026-11-24T00:00:00.000Z"
 };
 export function withOneUahTestProduct(rows:ProductRecord[]):ProductRecord[] {
-  if(process.env.SHOP_ONE_UAH_TEST_PRODUCT_ENABLED==="false")return rows;
+  // The payment test SKU must never appear in the public storefront.
+  // Keep the test fixture available for internal diagnostics, but do not inject it.
+  return rows.filter(row=>row.slug!==ONE_UAH_TEST_PRODUCT_SLUG);
+  /*
   if(rows.some(row=>row.slug===ONE_UAH_TEST_PRODUCT_SLUG))return rows;
-  return [ONE_UAH_TEST_PRODUCT,...rows];
+  return [ONE_UAH_TEST_PRODUCT,...rows]; */
 }
