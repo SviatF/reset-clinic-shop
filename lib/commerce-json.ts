@@ -5,6 +5,7 @@ import productsData from "@/data/products.json";
 import supplierPhotoMap from "@/data/supplier-photo-map.json";
 import type { ActivityRecord, OrderRecord, ProductRecord } from "@/lib/commerce-types";
 import { ACTIVITY_PATH, ORDERS_PATH, PRODUCTS_PATH, mutateJsonStore, readJsonStore, usingCloudflareStore } from "@/lib/json-store";
+import { appendMissingRequestedProducts } from "@/lib/requested-products-release";
 
 const productSeed = productsData as unknown as ProductRecord[];
 export const bundledProductCount = productSeed.length;
@@ -85,7 +86,8 @@ function recoverLegacyStagingProducts(current: ProductRecord[]): ProductRecord[]
 
 export async function readProducts() {
   const rows = (await readJsonStore<ProductRecord[]>(PRODUCTS_PATH, productSeed)).data;
-  return withVerifiedSourcePhotos(recoverLegacyStagingProducts(rows).filter(row => row.slug !== "parsley-seed-anti-oxidant-eye-cream"));
+  const released = appendMissingRequestedProducts(recoverLegacyStagingProducts(rows), productSeed);
+  return withVerifiedSourcePhotos(released.filter(row => row.slug !== "parsley-seed-anti-oxidant-eye-cream"));
 }
 
 export async function mutateProducts(
@@ -93,7 +95,8 @@ export async function mutateProducts(
   mutate: (products: ProductRecord[]) => ProductRecord[] | Promise<ProductRecord[]>
 ) {
   return mutateJsonStore<ProductRecord[]>(PRODUCTS_PATH, productSeed, message,
-    (rows) => mutate(recoverLegacyStagingProducts(rows).filter(row => row.slug !== "parsley-seed-anti-oxidant-eye-cream")));
+    (rows) => mutate(appendMissingRequestedProducts(recoverLegacyStagingProducts(rows), productSeed)
+      .filter(row => row.slug !== "parsley-seed-anti-oxidant-eye-cream")));
 }
 
 export async function readOrders() {
