@@ -11,7 +11,7 @@ try {
 }
 
 const products = JSON.parse(await readFile(new URL("../data/products.json", import.meta.url), "utf8"));
-const requested = products.filter((product) => product.id.startsWith("requested_20261201_"));
+const requested = products.filter((product) => product.id.startsWith("requested_20261201_")).map(product => ({ ...product, track_stock: true, inventory_status: "unknown", updated_at: "2026-12-01T00:00:00.000Z" }));
 const migration = await readFile(
   new URL("../migrations/0002_add_requested_products.sql", import.meta.url),
   "utf8",
@@ -111,4 +111,26 @@ test("production D1 migration rejects a missing or invalid products document", {
     INSERT INTO shop_documents(pathname, content) VALUES ('data/products.json', 'not-json');
   `);
   assert.throws(() => invalid.exec(migration), /CHECK constraint failed/);
+});
+
+test("stock confirmation migration updates only older requested rows and is idempotent", { skip: !DatabaseSync }, async () => {
+  const stockMigration = await readFile(new URL("../migrations/0003_confirm_requested_stock.sql", import.meta.url), "utf8");
+  const counted = { ...requested[1], stock_quantity: 4, track_stock: true, inventory_status: "unknown" };
+  const later = { ...requested[2], inventory_status: "out_of_stock", updated_at: "2026-12-02T00:00:00.000Z" };
+  const database = databaseWithExistingCatalog([counted, later]);
+  database.exec(migration);
+  database.exec(stockMigration);
+  const stored = storedProducts(database);
+  assert.equal(stored.products.length, 19);
+  assert.equal(stored.products.filter(p => p.inventory_status === "auto").length, 17);
+  const first = stored.products.find(p => p.slug === requested[0].slug);
+  assert.equal(first.track_stock, false);
+  assert.equal(first.stock_quantity, 0);
+  const countedAfter = stored.products.find(p => p.slug === counted.slug);
+  assert.equal(countedAfter.stock_quantity, 4);
+  assert.equal(countedAfter.track_stock, true);
+  assert.deepEqual(stored.products.find(p => p.slug === later.slug), later);
+  assert.deepEqual(stored.products[0], { id: "existing-product", slug: "existing-product", name: "Existing product" });
+  database.exec(stockMigration);
+  assert.deepEqual(storedProducts(database), stored);
 });

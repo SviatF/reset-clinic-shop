@@ -60,9 +60,9 @@ test("requested products are published once with complete storefront metadata", 
     assert.equal(product.size, size);
     assert.equal(product.category, "face");
     assert.equal(product.status, "active", `${slug} must be visible in the catalog`);
-    assert.equal(product.inventory_status, "unknown", `${slug} must not invent clinic stock`);
+    assert.equal(product.inventory_status, "auto", `${slug} has merchant-confirmed availability`);
     assert.equal(product.stock_quantity, 0);
-    assert.equal(product.track_stock, true);
+    assert.equal(product.track_stock, false); // quantity not supplied; do not invent a count
     assert.equal(product.currency, "UAH");
     assert.equal(product.price, price, `${slug} must retain its verified reference price`);
     assert.match(product.image_url || "", /^https:\/\//, `${slug} needs an exact product photo`);

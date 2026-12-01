@@ -10633,8 +10633,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Освітлювальний крем з екзосомами, стабілізованим вітаміном C і ніацинамідом.",
@@ -10651,7 +10651,7 @@
     "sort_order": 280,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_dermafirm_002",
@@ -10680,8 +10680,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Антивіковий крем-бустер з PDRN-4D™ 1% і ліфтинг-пептидами.",
@@ -10698,7 +10698,7 @@
     "sort_order": 281,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_dermafirm_003",
@@ -10727,8 +10727,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Зволожувальний тонер з екзосомами лотосу та комплексом для підтримки бар’єра.",
@@ -10745,7 +10745,7 @@
     "sort_order": 282,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_sensilis_001",
@@ -10770,8 +10770,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Доглядовий хайлайтер з ультрадрібними перламутровими частинками.",
@@ -10788,7 +10788,7 @@
     "sort_order": 283,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_sensilis_002",
@@ -10816,8 +10816,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Сироватка з екстрактами рослинних стовбурових клітин і пептидами.",
@@ -10834,7 +10834,7 @@
     "sort_order": 284,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_sensilis_003",
@@ -10862,8 +10862,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Ультралегка антиоксидантна сироватка з вітаміном C і феруловою кислотою.",
@@ -10880,7 +10880,7 @@
     "sort_order": 285,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_001",
@@ -10908,8 +10908,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Охолоджувальна сироватка для повік з бакучіолом, кофеїном та пептидами.",
@@ -10926,7 +10926,7 @@
     "sort_order": 286,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_002",
@@ -10954,8 +10954,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Ніжне молочко з трояндовою водою для сухої та чутливої шкіри.",
@@ -10972,7 +10972,7 @@
     "sort_order": 287,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_003",
@@ -11000,8 +11000,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Текстуровані міцелярні серветки для швидкого очищення та зняття макіяжу.",
@@ -11018,7 +11018,7 @@
     "sort_order": 288,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_004",
@@ -11046,8 +11046,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Ультралегкий зволожувальний крем з пептидами для пружності й рівного тону.",
@@ -11064,7 +11064,7 @@
     "sort_order": 289,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_005",
@@ -11093,8 +11093,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Очищувальна крем-маска для миттєвого ліфтингу та вирівнювання текстури.",
@@ -11111,7 +11111,7 @@
     "sort_order": 290,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_006",
@@ -11139,8 +11139,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Гелевий бустер з потрійною гіалуроновою кислотою для інтенсивного зволоження.",
@@ -11157,7 +11157,7 @@
     "sort_order": 291,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_007",
@@ -11185,8 +11185,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Дорожній формат ніжного очищувального молочка для сухої та чутливої шкіри.",
@@ -11203,7 +11203,7 @@
     "sort_order": 292,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_008",
@@ -11231,8 +11231,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Сироватка-нектар з антигравітаційними пептидами для шиї та декольте.",
@@ -11249,7 +11249,7 @@
     "sort_order": 293,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_009",
@@ -11277,8 +11277,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Заспокійлива чорнична маска для зволоження, рівного тону та комфорту шкіри.",
@@ -11295,7 +11295,7 @@
     "sort_order": 294,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_010",
@@ -11324,8 +11324,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Балансувальна маска для жирної, комбінованої та стресованої шкіри.",
@@ -11342,7 +11342,7 @@
     "sort_order": 295,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_011",
@@ -11371,8 +11371,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Ультралегка безолійна емульсія для комбінованої та жирної шкіри.",
@@ -11389,7 +11389,7 @@
     "sort_order": 296,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   },
   {
     "id": "requested_20261201_hydropeptide_012",
@@ -11418,8 +11418,8 @@
     "status": "active",
     "currency": "UAH",
     "stock_quantity": 0,
-    "track_stock": true,
-    "inventory_status": "unknown",
+    "track_stock": false,
+    "inventory_status": "auto",
     "secondary_image_url": null,
     "hover_label": "ПРИЗНАЧЕННЯ",
     "hover_title": "Очищувальний засіб із саліциловою та мигдальною кислотами для шкіри з висипаннями.",
@@ -11436,6 +11436,6 @@
     "sort_order": 297,
     "published_at": "2026-12-01T00:00:00.000Z",
     "created_at": "2026-12-01T00:00:00.000Z",
-    "updated_at": "2026-12-01T00:00:00.000Z"
+    "updated_at": "2026-12-01T18:25:00.000Z"
   }
 ]
