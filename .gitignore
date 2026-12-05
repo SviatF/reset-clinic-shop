@@ -10,3 +10,6 @@ migration-backups/
 reset-clinic-private-storage-backup*.json
 shop-d1-import*.sql
 shop-d1-import*.manifest.json
+
+# Generated certificate images (pinned source originals verified during build).
+/public/gift-cards/

@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/prepare-certificate-photos.mjs && next dev",
+    "build": "node scripts/prepare-certificate-photos.mjs && next build",
     "start": "node ./server.js",
     "sync:hair-products": "node ./scripts/sync-hair-products.mjs",
-    "cf:build": "opennextjs-cloudflare build",
-    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy && npm run cf:media:deploy",
+    "cf:build": "node scripts/prepare-certificate-photos.mjs && opennextjs-cloudflare build",
+    "cf:preview": "node scripts/prepare-certificate-photos.mjs && opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "node scripts/prepare-certificate-photos.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy && npm run cf:media:deploy",
     "shop:d1:test": "node scripts/test-shop-d1-migration.mjs",
     "shop:d1:verify": "node scripts/verify-shop-d1.mjs",
     "cf:media:deploy": "wrangler deploy --config workers/shop-media-sync/wrangler.jsonc",
@@ -23,7 +23,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@opennextjs/cloudflare": "1.20.12",
-    "fflate": "^0.8.2"
+    "fflate": "^0.8.2",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

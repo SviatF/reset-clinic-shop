@@ -1,0 +1,16 @@
+.gallery{width:100%;min-width:0;background:#eceae2;padding:clamp(14px,2.1vw,34px);color:#1b1a17;box-sizing:border-box}
+.track{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc((100% - 12px)/2);min-width:0;aspect-ratio:2/3;max-height:480px;scroll-snap-align:start;background:#e2ded3;overflow:hidden}
+.gallery .slide img{position:static;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center;transform:none;user-select:none}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px}
+.count{font-size:11px;letter-spacing:.1em;white-space:nowrap;color:#69645c;font-variant-numeric:tabular-nums}
+.arrows,.dots{display:flex;align-items:center;gap:8px}
+.arrows button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #272520;border-radius:0;background:transparent;color:#272520;cursor:pointer;font-size:23px;line-height:1;padding:0}
+.arrows button:hover:not(:disabled){background:#1b1a17;color:#fff}
+.arrows button:disabled{opacity:.3;cursor:default}
+.dots button{position:relative;border:0;background:transparent;padding:0;width:22px;height:32px;cursor:pointer}
+.dots button::after{content:"";display:block;position:absolute;inset:14px 0 auto;height:2px;background:#b7b1a5}
+.dots button.active::after{background:#1b1a17}
+.gallery :focus-visible{outline:2px solid #1b1a17;outline-offset:2px}
+@media(max-width:640px){.gallery{padding:14px}.slide{flex-basis:100%;max-height:440px}.controls{padding-top:12px;gap:8px}.dots{gap:4px}.dots button{width:16px}}
