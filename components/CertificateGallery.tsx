@@ -11,6 +11,7 @@ const photos = [
 ];
 
 export default function CertificateGallery() {
+  const gallery = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(1);
@@ -47,8 +48,98 @@ export default function CertificateGallery() {
     };
   }, []);
 
+  useEffect(() => {
+    const el = track.current;
+    const section = gallery.current;
+    if (!el || !section) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    let hovered = false;
+    let pressed = false;
+    let inView = true;
+
+    function stop() {
+      window.clearTimeout(timer);
+      timer = undefined;
+    }
+
+    function schedule() {
+      stop();
+      if (motion.matches || document.hidden || hovered || pressed || !inView) return;
+      timer = window.setTimeout(() => {
+        if (section!.contains(document.activeElement)) return;
+        const first = el!.children[0] as HTMLElement | undefined;
+        const second = el!.children[1] as HTMLElement | undefined;
+        if (!first || !second) return;
+        const step = second.offsetLeft - first.offsetLeft;
+        const max = el!.scrollWidth - el!.clientWidth;
+        if (step > 0 && max > 2) {
+          const next = el!.scrollLeft >= max - 2
+            ? 0
+            : Math.min(max, (Math.round(el!.scrollLeft / step) + 1) * step);
+          el!.scrollTo({ left: next, behavior: "smooth" });
+        }
+        schedule();
+      }, 4000);
+    }
+
+    function enter(event: PointerEvent) {
+      if (event.pointerType !== "touch") {
+        hovered = true;
+        stop();
+      }
+    }
+    function leave(event: PointerEvent) {
+      if (event.pointerType !== "touch") {
+        hovered = false;
+        schedule();
+      }
+    }
+    function down() { pressed = true; stop(); }
+    function up() {
+      if (!pressed) return;
+      pressed = false;
+      schedule();
+    }
+    function focusIn() { stop(); }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.15 });
+    observer.observe(section);
+
+    section.addEventListener("pointerenter", enter);
+    section.addEventListener("pointerleave", leave);
+    section.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    section.addEventListener("focusin", focusIn);
+    section.addEventListener("focusout", schedule);
+    el.addEventListener("scroll", schedule, { passive: true });
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", schedule);
+    schedule();
+
+    return () => {
+      stop();
+      observer.disconnect();
+      section.removeEventListener("pointerenter", enter);
+      section.removeEventListener("pointerleave", leave);
+      section.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      section.removeEventListener("focusin", focusIn);
+      section.removeEventListener("focusout", schedule);
+      el.removeEventListener("scroll", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+      motion.removeEventListener("change", schedule);
+    };
+  }, []);
+
   return (
-    <section className={styles.gallery} aria-label="Фото подарункових сертифікатів" aria-roledescription="карусель">
+    <section ref={gallery} className={styles.gallery} aria-label="Фото подарункових сертифікатів" aria-roledescription="карусель">
       <div className={styles.track} ref={track} tabIndex={0} aria-label="Гортайте фотографії"
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
