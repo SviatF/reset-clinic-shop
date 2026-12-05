@@ -16,7 +16,6 @@ export default function CertificateGallery() {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(1);
   const [atEnd, setAtEnd] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   function moveTo(next: number) {
     const el = track.current;
@@ -51,7 +50,7 @@ export default function CertificateGallery() {
 
   useEffect(() => {
     const el = track.current;
-    if (!el || paused) return;
+    if (!el) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lastInteraction = 0;
@@ -62,7 +61,7 @@ export default function CertificateGallery() {
     function up() { if (pointerDown) { pointerDown = false; interact(); } }
 
     function advance() {
-      if (document.hidden || pointerDown || Date.now() - lastInteraction < 3000) return;
+      if (document.hidden || pointerDown || Date.now() - lastInteraction < 2000) return;
       const first = el!.children[0] as HTMLElement;
       const second = el!.children[1] as HTMLElement;
       if (!first || !second) return;
@@ -75,7 +74,7 @@ export default function CertificateGallery() {
       el!.scrollTo({ left: next, behavior: motion.matches ? "instant" : "smooth" });
     }
 
-    const interval = window.setInterval(advance, 3000);
+    const interval = window.setInterval(advance, 2000);
     const section = gallery.current;
     section?.addEventListener("pointerdown", down);
     section?.addEventListener("keydown", interact);
@@ -93,7 +92,7 @@ export default function CertificateGallery() {
       window.removeEventListener("pointercancel", up);
       window.removeEventListener("blur", up);
     };
-  }, [paused]);
+  }, []);
 
   return (
     <section ref={gallery} className={styles.gallery} aria-label="Фото подарункових сертифікатів" aria-roledescription="карусель">
@@ -111,14 +110,13 @@ export default function CertificateGallery() {
         ))}
       </div>
       <div className={styles.controls}>
-        <span className={styles.count} aria-live={paused ? "polite" : "off"}>{String(index + 1).padStart(2, "0")}{visible > 1 ? "–" + String(Math.min(photos.length, index + visible)).padStart(2, "0") : ""} / 04</span>
+        <span className={styles.count} aria-live="off">{String(index + 1).padStart(2, "0")}{visible > 1 ? "–" + String(Math.min(photos.length, index + visible)).padStart(2, "0") : ""} / 04</span>
         <div className={styles.dots}>
           {Array.from({ length: photos.length - visible + 1 }, (_, i) => (
             <button key={i} type="button" className={i === index ? styles.active : undefined} aria-label={`Перейти до фото ${i + 1}`} aria-current={i === index ? "true" : undefined} onClick={() => moveTo(i)} />
           ))}
         </div>
         <div className={styles.arrows}>
-          <button type="button" aria-label={paused ? "Запустити автоперелистування" : "Призупинити автоперелистування"} onClick={() => setPaused(value => !value)}>{paused ? "▶" : "Ⅱ"}</button>
           <button type="button" aria-label="Попереднє фото" disabled={index === 0} onClick={() => moveTo(index - 1)}>←</button>
           <button type="button" aria-label="Наступне фото" disabled={atEnd} onClick={() => moveTo(index + 1)}>→</button>
         </div>
