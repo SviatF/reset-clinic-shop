@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { cartEcommercePayload, pushEcommerceEvent } from "@/lib/checkout-tracking";
-import productImg from "@/assets/img/tovar1.webp";
+import SmartProductImage from "@/components/SmartProductImage";
 import certificateImg from "@/assets/img/main-certificate.webp";
 import { cartItemHref, certificateFromSlug, isCertificateSlug, isLegacyCertificateSlug } from "@/lib/certificate-products";
 import { useCart } from "@/components/CartProvider";
@@ -30,7 +30,7 @@ export default function CartPage() {
           <div className="cart-layout">
             <div className="cart-list">
               {items.map((item) => <article className="cart-row" key={item.slug}>
-                <div className="cart-thumb"><Image src={isCertificateSlug(item.slug) ? certificateImg : productImg} alt={item.name}/></div>
+                <div className="cart-thumb">{isCertificateSlug(item.slug) ? <Image src={certificateImg} alt={item.name} /> : <SmartProductImage src={item.imageUrl} alt={item.name} fallback={<span className="drawer-photo-missing">Фото уточнюється</span>} />}</div>
                 <div className="cart-info"><Link href={cartItemHref(item.slug)}>{item.name}</Link><span>{item.price}.00₴</span>{certificateFromSlug(item.slug) && <small className="cert-cart-detail"><b>Універсальний:</b> на косметику та процедури</small>}{isLegacyCertificateSlug(item.slug) && <small className="cert-cart-legacy">Застарілий варіант сертифіката — видаліть і оберіть новий номінал.</small>}</div>
                 <div className="qty-control"><button onClick={() => setQty(item.slug, item.qty - 1)}>−</button><span>{item.qty}</span><button onClick={() => setQty(item.slug, item.qty + 1)}>+</button></div>
                 <button className="remove-item" onClick={() => remove(item.slug)}>×</button>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import productImg from "@/assets/img/tovar1.webp";
+import SmartProductImage from "@/components/SmartProductImage";
 import certificateImg from "@/assets/img/main-certificate.webp";
 import { cartItemHref, certificateFromSlug, isCertificateSlug, isLegacyCertificateSlug } from "@/lib/certificate-products";
 import logo from "@/assets/img/logo.webp";
@@ -26,7 +26,7 @@ export default function CheckoutPage() {
             <h2>Ваше замовлення</h2>
             {!items.length ? <p>Кошик порожній. Додайте товар перед оформленням.</p> : items.map((item) => (
               <div className="checkout-order-row" key={item.slug}>
-                <Image src={isCertificateSlug(item.slug) ? certificateImg : productImg} alt={item.name} />
+                {isCertificateSlug(item.slug) ? <Image src={certificateImg} alt={item.name} /> : <SmartProductImage src={item.imageUrl} alt={item.name} fallback={<span className="drawer-photo-missing">Фото уточнюється</span>} />}
                 <div><Link href={cartItemHref(item.slug)}>{item.name}</Link>{certificateFromSlug(item.slug) && <span className="cert-cart-detail"><b>Універсальний:</b> на косметику та процедури</span>}{isLegacyCertificateSlug(item.slug) && <span className="cert-cart-legacy">Застарілий сертифікат — оберіть актуальний номінал.</span>}<span>Кількість: {item.qty}</span></div>
                 <strong>{(item.price * item.qty).toFixed(2)}₴</strong>
               </div>
