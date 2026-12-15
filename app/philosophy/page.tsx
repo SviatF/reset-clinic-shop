@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import styles from "./partnership.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import teamImg from "@/assets/img/reset-team-doctors.webp";
@@ -29,6 +30,15 @@ export default function PhilosophyPage() {
         <div className="mosaic-copy"><span>НАШ ПІДХІД</span><h2>Не продати більше.<br/>Підібрати точніше.</h2><p>Кожен продукт має свою роль у схемі. Ми пояснюємо, що використовувати вранці, що ввечері, як вводити активи та коли очікувати результат.</p><Link className="text-link" href="/advantages">Дізнатися про наші переваги →</Link></div>
         <div className="mosaic-main"><Image src={buyInHandImg} alt="Передача підібраної косметики клієнту" /></div>
         <div className="mosaic-small"><Image src={interierImg} alt="Інтер’єр RESET Clinic" /></div>
+      </section>
+      <section className={styles.partnership + " shell"} aria-labelledby="reset-shop-partner-title">
+        <div className={styles.inner}>
+          <h2 id="reset-shop-partner-title" className="editorial-kicker">Цифровий розвиток магазину</h2>
+          <div className={styles.row}>
+            <span className={styles.mark} aria-hidden="true"><Image src="/partners/pts-mark.svg" alt="" width={34} height={22} unoptimized /></span>
+            <p>Інтернет-магазин професійної косметики RESET Clinic розроблено у співпраці з командою <a href="https://pts-cooperation.com/?utm_source=resetclinicshop&utm_medium=referral&utm_campaign=client_partners&utm_content=about_page" rel="nofollow">PTS Cooperation</a>. Партнерство також охоплює performance-маркетинг для розвитку електронної комерції та залучення покупців через цифрові канали.</p>
+          </div>
+        </div>
       </section>
       <TrustStrip />
     </div>

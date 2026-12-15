@@ -1,0 +1,10 @@
+.partnership{padding-block:24px 40px}
+.inner{border-top:1px solid #d8d6ce;padding-top:24px}
+.inner h2{margin:0 0 14px}
+.row{display:flex;align-items:flex-start;gap:14px}
+.mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:44px;border:1px solid #d8d6ce;border-radius:9px;background:#fbfbf7}
+.mark img{display:block;width:34px;height:22px;object-fit:contain}
+.row p{min-width:0;max-width:780px;margin:0;color:#55524d;font-size:14px;line-height:1.65}
+.row a{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.row a:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media(max-width:767px){.partnership{padding-bottom:28px}.row{gap:12px}}
