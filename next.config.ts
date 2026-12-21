@@ -15,7 +15,15 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    return [{ source: "/faq", destination: "/clients/faq", permanent: true }];
+    return [
+      { source: "/faq", destination: "/clients/faq", permanent: true },
+      { source: "/product-category/face", destination: "/face", permanent: true },
+      { source: "/product-category/body", destination: "/body", permanent: true },
+      { source: "/product-category/hair", destination: "/hair", permanent: true },
+      { source: "/product-category/face/eye-cream", destination: "/face/eye-care", permanent: true },
+      { source: "/delivery", destination: "/clients/delivery", permanent: true },
+      { source: "/privacy-policy", destination: "/clients/privacy", permanent: true },
+    ];
   },
   async headers() {
     return [
