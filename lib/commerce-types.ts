@@ -1,4 +1,7 @@
+export type ProductVolume = { ml: number; price: number; stock_quantity: number; sku: string | null };
+
 export type ProductRecord = {
+  volumes?: ProductVolume[];
   id: string;
   slug: string;
   name: string;
