@@ -31,5 +31,5 @@ export function isCertificateSlug(slug: string): boolean {
 }
 
 export function cartItemHref(slug: string): string {
-  return isCertificateSlug(slug) ? "/certificate#certificate-order" : `/product/${slug}`;
+  return isCertificateSlug(slug) ? "/certificate#certificate-order" : `/product/${slug.split("~vol~")[0]}`;
 }
