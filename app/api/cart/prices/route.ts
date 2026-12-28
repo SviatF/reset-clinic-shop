@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readProducts } from "@/lib/commerce-json";
 import { certificateFromSlug } from "@/lib/certificate-products";
+import { splitVolumeSlug, resolveVolume } from "@/lib/product-volumes";
 import { getProductPricing } from "@/lib/product-pricing";
 
 export const runtime = "nodejs";
@@ -24,9 +25,12 @@ export async function POST(request: Request) {
         prices[slug] = certificate.price;
         continue;
       }
-      const item = bySlug.get(slug);
-      if (item && Number(item.price) > 0) {
-        prices[slug] = getProductPricing(item).price;
+      let base: string;
+      try { base = splitVolumeSlug(slug).base; } catch { continue; }
+      const item = bySlug.get(base);
+      const resolved = item && resolveVolume(item, slug);
+      if (item && resolved && Number(item.price) > 0) {
+        prices[slug] = resolved.volume ? resolved.volume.price : getProductPricing(item).price;
         images[slug] = item.image_url || null;
       }
     }

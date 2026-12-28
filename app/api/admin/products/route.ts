@@ -5,6 +5,7 @@ import { appendActivity, mutateProducts, newId, readProducts } from "@/lib/comme
 import { jsonStoreWriteConfigured, jsonStoreWriteStatus } from "@/lib/json-store";
 import { productSubcategories } from "@/lib/catalog-taxonomy";
 import { slugifyUkr } from "@/lib/slugify";
+import { validateVolumes } from "@/lib/product-volumes";
 import { validateSalePrice } from "@/lib/product-pricing";
 import { readCategories } from "@/lib/catalog-categories";
 
@@ -43,6 +44,7 @@ function normalizeProduct(body: any, id: string, createdAt: string): ProductReco
     track_stock: body?.track_stock !== false,
     inventory_status: ["auto","unknown","out_of_stock"].includes(body?.inventory_status) ? body.inventory_status : "auto",
     size: clean(body?.size, 80) || null,
+    volumes: validateVolumes(body?.volumes, clean(body?.size, 80)),
     image_url: clean(body?.image_url, 1200) || null,
     secondary_image_url: clean(body?.secondary_image_url, 1200) || null,
     hover_label: clean(body?.hover_label, 60) || "ПРИЗНАЧЕННЯ",

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import ProductActions from "@/components/ProductActions";
+import VolumePurchase from "@/components/VolumePurchase";
 import ProductViewTracking from "@/components/ProductViewTracking";
 import SmartProductImage from "@/components/SmartProductImage";
 import { absoluteUrl, breadcrumbSchema, siteConfig } from "@/lib/seo";
@@ -114,11 +115,13 @@ export default async function DynamicProductPage({ params }: Props) {
               <p className="product-benefit-lead">{productIntro(item.description || item.shortDescription)}</p>
 
               <div className="product-purchase-deck product-purchase-deck-light">
+                {item.volumes.length > 0 ? <VolumePurchase item={item} /> : <>
                 <div className="product-price-row product-price-card product-price-card-light">
                   <div className="product-price-main"><span className="product-price-label">{onSale ? "ЦІНА ЗІ ЗНИЖКОЮ" : "ЦІНА"}</span>{onSale && <del className="shop-detail-price-before">{item.originalPrice.toFixed(2)} грн</del>}<strong className="product-price-number">{needsPrice ? "Ціна уточнюється" : <>{Number(item.price).toFixed(2)} <em>грн</em></>}</strong>{onSale && <span className="shop-saving-label shop-detail-saving-label">Економія {savings.toLocaleString("uk-UA", { maximumFractionDigits: 2 })} грн</span>}</div>
                   <div className="product-price-side"><span>RESET CLINIC</span><small>{needsPrice ? "Вартість за запитом" : needsAvailability ? "Наявність уточнюється" : inStock ? "Доступно до замовлення" : "Немає в наявності"}</small></div>
                 </div>
                 {needsPrice ? <Link href="/contacts" className="checkout-payment-error">Уточнити ціну та наявність →</Link> : needsAvailability ? <Link href="/contacts" className="checkout-payment-error">Уточнити наявність товару →</Link> : inStock ? <ProductActions item={{ slug: item.slug, name: item.name, imageUrl: item.imageUrl, price: Number(item.price), maxQty: isTestProduct ? 1 : item.trackStock ? item.stockQuantity : 20 }} /> : <div className="checkout-payment-error">Товар тимчасово відсутній.</div>}
+                </>}
                 <div className="product-shipping-line"><span>ДОСТАВКА</span><strong>Безкоштовно від 5000 грн</strong></div>
               </div>
 

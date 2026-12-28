@@ -12,7 +12,7 @@ type Product = any;
 
 const empty = {
   name: "", slug: "", brand: "", sku: "", category: "face", subcategory_slugs: [], product_line: "", status: "draft",
-  price: "", sale_price: "", discount_percent: "", promo_enabled: false, stock_quantity: "0", size: "", short_description: "", description: "",
+  volumes: [] as Array<{ml:string|number;price:string|number;stock_quantity:string|number;sku:string}>, price: "", sale_price: "", discount_percent: "", promo_enabled: false, stock_quantity: "0", size: "", short_description: "", description: "",
   image_url: "", secondary_image_url: "", hover_label: "ПРИЗНАЧЕННЯ", hover_title: "", hover_text: "",
   how_to_use: "", key_ingredients_text: "", inci: "", seo_title: "", seo_description: "",
   featured: false, sort_order: "0", track_stock: true, inventory_status: "auto",
@@ -37,6 +37,7 @@ function fromProduct(product: Product) {
     product_line: product.product_line || "",
     subcategory_slugs: Array.isArray(product.subcategory_slugs)?product.subcategory_slugs:[],
     size: product.size || "",
+    volumes: Array.isArray(product.volumes) ? product.volumes.map((v:any) => ({...v,sku:v.sku || ""})) : [],
     hover_label: product.hover_label || "ПРИЗНАЧЕННЯ",
     hover_title: product.hover_title || "",
     hover_text: product.hover_text || "",
@@ -237,6 +238,7 @@ export default function AdminProductsClient() {
       if (form.promo_enabled && salePrice === null) throw new Error("Вкажіть знижку або кінцеву акційну ціну");
       const payload = {
         ...form,
+        volumes: (form.volumes || []).map((v:any) => ({...v, ml:Number(v.ml), price:Number(v.price), stock_quantity:Number(v.stock_quantity)})),
         price: Number(form.price || 0),
         sale_price: salePrice,
         stock_quantity: Number(form.stock_quantity || 0),
@@ -389,6 +391,16 @@ export default function AdminProductsClient() {
             <label><span>Звичайна ціна, грн</span><input type="number" step="0.01" min="0" value={form.price} onChange={(e) => updateRegularPrice(e.target.value)} /></label>
             <label><span>Залишок, шт.</span><input type="number" min="0" value={form.stock_quantity} onChange={(e) => update("stock_quantity", e.target.value)} /></label>
             <label><span>Об’єм / розмір</span><input value={form.size} onChange={(e) => update("size", e.target.value)} placeholder="10 mL" /></label>
+            <fieldset className="wide" style={{border:"1px solid #ddd",padding:12}}>
+              <legend>Додаткові об’єми</legend>
+              <p>Основний об’єм, його ціну та залишок задайте у полях вище. Для додаткових об’ємів вкажіть окремі ціни та залишки.</p>
+              {(form.volumes || []).map((v:any, index:number) => <div key={index} style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"end",marginBottom:10}}>
+                {([["ml","Об’єм, мл"],["price","Ціна, грн"],["stock_quantity","Залишок, шт."],["sku","SKU"]] as const).map(([field,label]) =>
+                  <label key={field}><span>{label}</span><input type={field==="sku"?"text":"number"} min={field==="stock_quantity"?0:field==="sku"?undefined:1} step={field==="price"?"0.01":1} value={v[field] ?? ""} onChange={e=>setForm((f:any)=>({...f,volumes:f.volumes.map((row:any,i:number)=>i===index?{...row,[field]:e.target.value}:row)}))}/></label>)}
+                <button type="button" onClick={()=>setForm((f:any)=>({...f,volumes:f.volumes.filter((_:any,i:number)=>i!==index)}))}>Видалити</button>
+              </div>)}
+              <button type="button" disabled={(form.volumes || []).length>=30} onClick={()=>setForm((f:any)=>({...f,volumes:[...(f.volumes||[]),{ml:"",price:"",stock_quantity:"0",sku:""}]}))}>+ Додати об’єм</button>
+            </fieldset>
             <label><span>Сортування</span><input type="number" value={form.sort_order} onChange={(e) => update("sort_order", e.target.value)} /></label>
             <label className="admin-check"><input type="checkbox" checked={form.featured} onChange={(e) => update("featured", e.target.checked)} /><span>Показувати в рекомендованих</span></label>
             <label className="admin-check"><input type="checkbox" checked={form.track_stock} onChange={(e) => update("track_stock", e.target.checked)} /><span>Відслідковувати stock</span></label>
