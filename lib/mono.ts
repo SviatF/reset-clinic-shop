@@ -3,6 +3,7 @@ import "server-only";
 import { createPublicKey, verify } from "node:crypto";
 import { readProducts } from "@/lib/commerce-json";
 import { certificateFromSlug, isLegacyCertificateSlug } from "@/lib/certificate-products";
+import { splitVolumeSlug, resolveVolume } from "@/lib/product-volumes";
 import { getProductPricing } from "@/lib/product-pricing";
 import { ONE_UAH_TEST_PRODUCT_SLUG, withOneUahTestProduct } from "@/lib/payment-test-product";
 
@@ -100,7 +101,9 @@ export async function normalizeOrder(items: CheckoutCartItem[]) {
   for (const item of items) {
     const slug = typeof item?.slug === "string" ? item.slug : "";
     if (isLegacyCertificateSlug(slug)) throw new Error("Сертифікат старого зразка більше недоступний. Видаліть його з кошика та оберіть універсальний сертифікат із актуальним номіналом.");
-    if (!slug || (!bySlug.has(slug) && !certificateFromSlug(slug))) throw new Error("У кошику є недоступний товар");
+    const base = splitVolumeSlug(slug).base;
+    const product = bySlug.get(base);
+    if (!slug || (!certificateFromSlug(slug) && (!product || !resolveVolume(product, slug)))) throw new Error("У кошику є недоступний товар");
     const qty = Math.max(1, Math.min(20, Math.trunc(Number(item.qty) || 1)));
     merged.set(slug, Math.min(20, (merged.get(slug) || 0) + qty));
   }
@@ -116,12 +119,15 @@ export async function normalizeOrder(items: CheckoutCartItem[]) {
       normalized.push({ productId: gift.productId, slug: gift.slug, name: gift.name, sku: gift.sku, qty, unitAmount, totalAmount: unitAmount * qty, imageUrl: null });
       continue;
     }
-    const item = bySlug.get(slug)!;
-    if (item.track_stock && Number(item.stock_quantity) < qty) throw new Error(`Недостатньо товару «${item.name}» у наявності`);
-    // Authoritative server-side sale price: never trust stale browser cart totals.
-    const unitAmount = Math.round(getProductPricing(item).price * 100);
+    const item = bySlug.get(splitVolumeSlug(slug).base)!;
+    const volume = resolveVolume(item, slug)!.volume;
+    if (item.inventory_status === "out_of_stock" || item.inventory_status === "unknown")
+      throw new Error(`Товар «${item.name}» недоступний для замовлення`);
+    if (item.track_stock && Number(volume ? volume.stock_quantity : item.stock_quantity) < qty) throw new Error(`Недостатньо товару «${item.name}» у наявності`);
+    // Prices are always resolved from the catalog on the server.
+    const unitAmount = Math.round((volume ? volume.price : getProductPricing(item).price) * 100);
     if (!Number.isFinite(unitAmount) || unitAmount <= 0) throw new Error(`Некоректна ціна товару «${item.name}»`);
-    normalized.push({ productId: item.id, slug: item.slug, name: item.name, sku: item.sku, qty, unitAmount, totalAmount: unitAmount * qty, imageUrl: item.image_url || item.secondary_image_url || null });
+    normalized.push({ productId: item.id, slug, name: volume ? `${item.name} — ${volume.ml} мл` : item.name, sku: volume ? volume.sku : item.sku, qty, unitAmount, totalAmount: unitAmount * qty, imageUrl: item.image_url || item.secondary_image_url || null });
   }
   return { items: normalized, amount: normalized.reduce((sum, item) => sum + item.totalAmount, 0) };
 }
