@@ -1,5 +1,5 @@
 import "server-only";
-import type { ProductRecord } from "@/lib/commerce-types";
+import type { ProductRecord, ProductVolume } from "@/lib/commerce-types";
 import { readProducts } from "@/lib/commerce-json";
 import { productSubcategories } from "@/lib/catalog-taxonomy";
 import { productDisplayName, productModelBySlug } from "@/lib/product-display";
@@ -10,7 +10,7 @@ export type StoreProduct = {
   category: "face" | "body" | "hair" | "other"; subcategories: string[]; productLine: string;
   price: number; originalPrice: number; discountPercent: number; currency: string; stockQuantity: number; trackStock: boolean;
   inventoryStatus?: "auto" | "unknown" | "out_of_stock";
-  size: string; imageUrl: string | null; secondaryImageUrl: string | null;
+  volumes: ProductVolume[]; size: string; imageUrl: string | null; secondaryImageUrl: string | null;
   shortDescription: string; description: string; hoverLabel: string;
   hoverTitle: string; hoverText: string; howToUse: string; keyIngredients: string[];
   inci: string; seoTitle: string; seoDescription: string; featured: boolean; updatedAt: string;
@@ -34,6 +34,7 @@ function mapRecord(row: ProductRecord): StoreProduct {
     stockQuantity: Number(row.stock_quantity || 0),
     trackStock: row.track_stock,
     inventoryStatus: row.inventory_status,
+    volumes: row.volumes || [],
     size: row.size || "",
     imageUrl: row.image_url,
     secondaryImageUrl: row.secondary_image_url,
