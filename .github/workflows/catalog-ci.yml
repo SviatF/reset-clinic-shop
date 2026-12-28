@@ -65,6 +65,8 @@ jobs:
         run: node scripts/verify-gtm-analytics.mjs
       - name: Test product volume options
         run: node --test scripts/test-product-volumes.mjs
+      - name: Test related catalog volumes
+        run: node --experimental-strip-types --test scripts/test-related-volumes.mjs
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Next.js production build
