@@ -1,4 +1,5 @@
 import "server-only";
+import { relatedVolumes, type RelatedVolume } from "@/lib/related-volumes";
 import type { ProductRecord, ProductVolume } from "@/lib/commerce-types";
 import { readProducts } from "@/lib/commerce-json";
 import { productSubcategories } from "@/lib/catalog-taxonomy";
@@ -10,7 +11,7 @@ export type StoreProduct = {
   category: "face" | "body" | "hair" | "other"; subcategories: string[]; productLine: string;
   price: number; originalPrice: number; discountPercent: number; currency: string; stockQuantity: number; trackStock: boolean;
   inventoryStatus?: "auto" | "unknown" | "out_of_stock";
-  volumes: ProductVolume[]; size: string; imageUrl: string | null; secondaryImageUrl: string | null;
+  relatedVolumes?: RelatedVolume[]; volumes: ProductVolume[]; size: string; imageUrl: string | null; secondaryImageUrl: string | null;
   shortDescription: string; description: string; hoverLabel: string;
   hoverTitle: string; hoverText: string; howToUse: string; keyIngredients: string[];
   inci: string; seoTitle: string; seoDescription: string; featured: boolean; updatedAt: string;
@@ -77,6 +78,7 @@ export async function getStoreProductsPage(options:CatalogQuery={},prefetched?:P
 }
 export async function getStoreProducts(options:CatalogQuery={}){return (await getStoreProductsPage(options)).items;}
 export async function getStoreProductBySlug(slug:string){
- const row=withOneUahTestProduct(await readProducts()).find(item=>item.slug===slug&&item.status==="active");
- return row?mapRecord(row):null;
+ const products=withOneUahTestProduct(await readProducts());
+ const row=products.find(item=>item.slug===slug&&item.status==="active");
+ return row ? {...mapRecord(row), relatedVolumes:relatedVolumes(row,products)} : null;
 }
