@@ -114,6 +114,17 @@ export default async function DynamicProductPage({ params }: Props) {
               </p>}
               <p className="product-benefit-lead">{productIntro(item.description || item.shortDescription)}</p>
 
+              {!item.volumes.length && item.relatedVolumes && item.relatedVolumes.length > 1 && <nav aria-label="Об’єм товару" style={{marginBottom:16}}>
+                <strong>Об’єм</strong>
+                <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:8}}>
+                  {item.relatedVolumes.map(option => <Link key={option.slug} href={`/product/${option.slug}`}
+                    aria-current={option.slug===item.slug?"page":undefined}
+                    style={{padding:"10px 16px",border:option.slug===item.slug?"2px solid currentColor":"1px solid #bbb",borderRadius:8,
+                      background:option.slug===item.slug?"#eee":"transparent",color:"#222",textDecoration:"none"}}>
+                    {option.ml} мл
+                  </Link>)}
+                </div>
+              </nav>}
               <div className="product-purchase-deck product-purchase-deck-light">
                 {item.volumes.length > 0 ? <VolumePurchase item={item} /> : <>
                 <div className="product-price-row product-price-card product-price-card-light">
