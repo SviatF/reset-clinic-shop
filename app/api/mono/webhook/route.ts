@@ -20,9 +20,14 @@ async function decrementStock(order: OrderRecord) {
   if (order.stock_decremented) return;
   const physicalProducts = order.items.filter(line => !isCertificateSlug(line.slug));
   if (physicalProducts.length) await mutateProducts(`Order ${order.order_number}: decrement stock`, (products) => products.map((product) => {
-    const line = physicalProducts.find((item) => item.product_id === product.id || item.slug === product.slug);
-    if (!line || !product.track_stock) return product;
-    return { ...product, stock_quantity: Math.max(0, Number(product.stock_quantity || 0) - Number(line.quantity || 0)), updated_at: new Date().toISOString() };
+    const lines = physicalProducts.filter(item => item.product_id === product.id || item.slug === product.slug);
+    if (!lines.length || !product.track_stock) return product;
+    const baseQty = lines.filter(line => line.slug === product.slug).reduce((sum,line) => sum + line.quantity, 0);
+    const volumes = product.volumes?.map(volume => {
+      const qty = lines.filter(line => line.slug === `${product.slug}~vol~${volume.ml}`).reduce((sum,line) => sum + line.quantity, 0);
+      return { ...volume, stock_quantity: Math.max(0, volume.stock_quantity - qty) };
+    });
+    return { ...product, ...(volumes ? {volumes} : {}), stock_quantity: Math.max(0, Number(product.stock_quantity || 0) - baseQty), updated_at: new Date().toISOString() };
   }));
   await mutateOrders(`Order ${order.order_number}: mark stock`, (orders) => orders.map((item) => item.id === order.id ? { ...item, stock_decremented: true, updated_at: new Date().toISOString() } : item));
   for (const line of physicalProducts) await appendActivity({ event_type: "stock_decremented", entity_type: "product", entity_id: line.product_id, title: `Stock списано: ${line.name} · ${line.quantity} шт.`, metadata: { orderId: order.id, quantity: line.quantity } });
