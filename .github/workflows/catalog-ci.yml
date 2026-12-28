@@ -63,6 +63,8 @@ jobs:
         run: npx wrangler deploy --dry-run --config workers/shop-media-sync/wrangler.jsonc --outdir .tmp/shop-media-cron
       - name: Validate GTM and signed-payment purchase safety
         run: node scripts/verify-gtm-analytics.mjs
+      - name: Test product volume options
+        run: node --test scripts/test-product-volumes.mjs
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Next.js production build
